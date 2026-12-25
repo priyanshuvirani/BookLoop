@@ -1,22 +1,25 @@
+
 import multer from "multer";
 import path from "path";
 
 const storage = multer.diskStorage({
 
-    destination: () => {
+    destination: (req, file, cb) => {
         cb(null, "uploads/");
     },
 
-    filename: () => {
+    filename: (req, file, cb) => {
+
         const uniqueName =
             Date.now() + "-" + Math.round(Math.random() * 1E9);
 
-        cb(null, uniqueName + path.extname(file.originalName));
+        cb(null, uniqueName + path.extname(file.originalname));
     }
 
 });
 
 const fileFilter = (req, file, cb) => {
+
     const allowTypes = [
         "image/jpeg",
         "image/jpg",
@@ -26,11 +29,10 @@ const fileFilter = (req, file, cb) => {
 
     if (allowTypes.includes(file.mimetype)) {
         cb(null, true);
-    }
-    else {
+    } else {
         cb(new Error("Only image files are allowed."), false);
     }
-}
+};
 
 const upload = multer({
     storage,
