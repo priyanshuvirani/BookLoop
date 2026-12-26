@@ -1,166 +1,89 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import api from "../api";
-import BookCard from "../components/BookCard";
 
-const steps = [
-  {
-    n: "01",
-    title: "List what you can spare",
-    text: "Title, condition, and a photo. Your book stays available until someone accepts.",
-  },
-  {
-    n: "02",
-    title: "Ask for a swap",
-    text: "Request a book and, if you want, offer one of yours in return.",
-  },
-  {
-    n: "03",
-    title: "Finish and review",
-    text: "Mark the exchange complete, then rate the owner so the next reader knows.",
-  },
-];
+// Replace this URL with your own image, or drop a file in /public
+const BOOK_STACK_IMG =
+  "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80";
 
 export default function Home() {
-  const [books, setBooks] = useState([]);
-
-  useEffect(() => {
-    let active = true;
-    api
-      .get("/api/books")
-      .then((res) => {
-        if (active) setBooks((res.data.books || []).slice(0, 4));
-      })
-      .catch(() => {
-        if (active) setBooks([]);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
   return (
-    <div className="stack">
+    <div className="home">
+      {/* ---------- HERO ---------- */}
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">A neighborhood bookshelf</p>
-          <h1>Trade the books on your shelf for the ones still missing.</h1>
+          <p className="eyebrow">Reader to reader</p>
+          <h1>
+            Pass a book on.<br />
+            Get a story back.
+          </h1>
           <p className="lede">
-            List a book, request a swap, and leave a note for the reader who owned it.
-            BookLoop keeps the exchange between the two of you.
+            BookLoop is a friendly shelf where finished books find their next reader.
+            List what you've read, browse what others have loved, and trade —
+            no money, no middlemen, just stories moving forward.
           </p>
-          <div className="row wrap">
-            <Link to="/explore" className="btn">
-              Browse books
-            </Link>
-            <Link to="/add-book" className="btn ghost">
-              List a book
-            </Link>
+          <div className="hero-actions">
+            <Link to="/explore" className="btn btn-lg">Browse the shelf</Link>
+            <Link to="/register" className="btn ghost btn-lg">List a book</Link>
           </div>
           <ul className="hero-points">
-            <li>Free listings</li>
-            <li>Direct swaps</li>
-            <li>Reader reviews</li>
+            <li>Free to trade</li>
+            <li>No fees, ever</li>
+            <li>Real readers</li>
           </ul>
         </div>
-        <div className="hero-panel" aria-hidden="true">
-          <div className="shelf">
-            <div className="spine one">
-              <span>Fiction</span>
-              <small>Vol. 04</small>
-            </div>
-            <div className="spine two">
-              <span>Essays</span>
-              <small>Collected</small>
-            </div>
-            <div className="spine three">
-              <span>Poetry</span>
-              <small>New</small>
-            </div>
-          </div>
-          <div className="hero-note">
-            <p>Open a book. Offer yours. Close the loop.</p>
-            <span>Nearby readers, one shelf</span>
+
+        {/* ---------- BOOK STACK VISUAL ---------- */}
+        <div className="hero-visual">
+          <img
+            className="hero-image"
+            src={BOOK_STACK_IMG}
+            alt="A stack of well-loved books"
+            loading="eager"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+              e.currentTarget.parentElement.classList.add("image-fallback");
+            }}
+          />
+          <div className="hero-badge">
+            <strong>2,400+</strong>
+            <span>books in circulation</span>
           </div>
         </div>
       </section>
 
-      <section className="highlights" aria-label="Why BookLoop">
-        <article>
-          <span className="highlight-mark">01</span>
-          <h3>Your shelf, visible</h3>
-          <p>A clear listing with condition, category, and a cover so the right reader finds it.</p>
-        </article>
-        <article>
-          <span className="highlight-mark">02</span>
-          <h3>Requests you control</h3>
-          <p>Accept, decline, or complete a swap. Nothing moves until both of you agree.</p>
-        </article>
-        <article>
-          <span className="highlight-mark">03</span>
-          <h3>Trust after the trade</h3>
-          <p>Reviews stay attached to the reader, so the next exchange starts with context.</p>
-        </article>
-      </section>
-
-      <section>
-        <div className="section-head">
-          <div>
-            <p className="eyebrow">On the shelf</p>
-            <h2>Fresh listings</h2>
-          </div>
-          <Link to="/explore" className="text-link">
-            See all books
-          </Link>
-        </div>
-        {books.length === 0 ? (
-          <div className="empty">
-            <strong>The shelf is quiet.</strong>
-            <p>No books are listed yet. Start it by adding one of yours.</p>
-            <Link to="/add-book" className="btn">
-              List a book
-            </Link>
-          </div>
-        ) : (
-          <div className="grid books">
-            {books.map((book) => (
-              <BookCard key={book._id} book={book} />
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className="steps" id="how-it-works">
+      {/* ---------- HOW IT WORKS ---------- */}
+      <section id="how-it-works" className="how">
         <div className="section-head">
           <div>
             <p className="eyebrow">How it works</p>
-            <h2>Three steps, then the book changes hands.</h2>
+            <h2>Three steps, one good read</h2>
           </div>
         </div>
         <div className="steps-grid">
-          {steps.map((step) => (
-            <article key={step.n}>
-              <span>{step.n}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </article>
-          ))}
+          <article className="step">
+            <span className="step-num">1</span>
+            <h3>List a book</h3>
+            <p>Add the title, a photo, and a quick note on its condition. That's it.</p>
+          </article>
+          <article className="step">
+            <span className="step-num">2</span>
+            <h3>Make an offer</h3>
+            <p>Found something you like? Offer one of your books in return.</p>
+          </article>
+          <article className="step">
+            <span className="step-num">3</span>
+            <h3>Swap & review</h3>
+            <p>Meet up or post it. Once it's exchanged, leave a review for the reader.</p>
+          </article>
         </div>
       </section>
 
+      {/* ---------- CTA ---------- */}
       <section className="cta-band">
         <div>
           <p className="eyebrow light">Ready when you are</p>
-          <h2>Put a finished book back into circulation.</h2>
+          <h2>Your shelf has a story to tell.</h2>
         </div>
-        <div className="row wrap">
-          <Link to="/register" className="btn light">
-            Create account
-          </Link>
-          <Link to="/explore" className="btn ghost light">
-            Browse first
-          </Link>
-        </div>
+        <Link to="/register" className="btn light btn-lg">Create your account</Link>
       </section>
     </div>
   );
