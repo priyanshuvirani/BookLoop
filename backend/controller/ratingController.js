@@ -1,5 +1,5 @@
 import Rating from "../model/Rating.js";
-import ExchangeRequest from "../model/ExchangeRequest.js";
+import ExchangeRequest from "../model/exchangeRequest.js";
 
 // ADD RATING
 export const addRating = async (req, res) => {

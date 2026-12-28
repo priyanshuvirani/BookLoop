@@ -1,6 +1,6 @@
 import User from "../model/User.js";
 import Book from "../model/Book.js";
-import ExchangeRequest from "../model/ExchangeRequest.js";
+import ExchangeRequest from "../model/exchangeRequest.js";
 
 // GET MY PROFILE
 export const getProfile = async (req, res) => {
