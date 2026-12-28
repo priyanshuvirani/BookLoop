@@ -1,4 +1,4 @@
-import ExchangeRequest from "../model/ExchangeRequest.js";
+import ExchangeRequest from "../model/exchangeRequest.js";
 import Book from "../model/Book.js";
 
 // CREATE EXCHANGE REQUEST
