@@ -1265,3 +1265,58 @@ hr { border: none; border-top: 1px solid var(--gray-200); margin: 1.5rem 0; }
   .card { box-shadow: none; border-color: var(--gray-300); }
   .page { padding: 0; }
 }
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #f7faf7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.splash-content {
+  text-align: center;
+}
+
+.splash-logo {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 18px;
+  background: #23865b;
+  color: white;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.splash-content h1 {
+  font-size: 32px;
+  color: #174d36;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.splash-content p {
+  color: #718477;
+  font-size: 15px;
+}
+
+.loading-bar {
+  width: 150px;
+  height: 4px;
+  background: #dce9df;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 30px auto 0;
+}
+
+.loading-progress {
+  height: 100%;
+  background: #23865b;
+  border-radius: 10px;
+}
