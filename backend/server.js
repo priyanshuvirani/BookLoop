@@ -19,7 +19,7 @@ connectDB();
 
 // MIDDLEWARE
 app.use(cors({
-    origin: ["https://mywebsite.vercel.app","http://localhost:5173"],
+    origin: ["https://book-loop-lime.vercel.app","http://localhost:5173"],
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true
 }));
