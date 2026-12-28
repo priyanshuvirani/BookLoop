@@ -18,7 +18,11 @@ const app = express();
 connectDB();
 
 // MIDDLEWARE
-app.use(cors());
+app.use(cors({
+    origin: ["https://mywebsite.vercel.app","http://localhost:5173"],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
