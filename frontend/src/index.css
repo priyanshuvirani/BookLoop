@@ -596,8 +596,20 @@ input[type="file"] { padding: 0.5rem; }
   color: inherit;
 }
 
-.cover { position: relative; aspect-ratio: 3 / 4; background: var(--cream-200); overflow: hidden; }
-.cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
+/* FIX: hard-cap the cover height so cards in "My Books" never render huge */
+.cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  max-height: 240px;
+  background: var(--cream-200);
+  overflow: hidden;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
 .book-card:hover .cover img { transform: scale(1.06); }
 
 .cover-fallback {
@@ -1066,12 +1078,15 @@ input[type="file"] { padding: 0.5rem; }
 .detail-cover {
   width: 100%;
   max-width: 280px;
+  margin-inline: auto;
 }
 
+/* FIX: enforce a consistent aspect ratio so the detail cover never grows huge */
 .detail-cover img {
   width: 100%;
   height: auto;
-  max-height: 420px;          /* ← the key fix */
+  max-height: 420px;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
@@ -1308,6 +1323,9 @@ hr { border: none; border-top: 1px solid var(--gray-200); margin: 1.5rem 0; }
   .book-card-body { padding: 0.875rem; }
   .book-card-body h3 { font-size: 0.9375rem; }
 
+  /* FIX: shrink card covers further on phones */
+  .cover { max-height: 200px; }
+
   .nav-actions { gap: 0.375rem; }
   .btn { padding: 0.5rem 0.875rem; font-size: 0.8125rem; }
   .btn.ghost { padding: 0.5rem 0.75rem; }
@@ -1347,6 +1365,9 @@ hr { border: none; border-top: 1px solid var(--gray-200); margin: 1.5rem 0; }
   .nav-actions .btn:not(.ghost) { padding: 0.45rem 0.75rem; font-size: 0.75rem; }
 
   .grid.books { grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); gap: 0.75rem; }
+
+  /* FIX: smallest card covers on tiny screens */
+  .cover { max-height: 170px; }
 
   .stats { grid-template-columns: 1fr; }
 
