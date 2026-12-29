@@ -465,6 +465,33 @@ strong { font-weight: 600; color: var(--ink); }
   transform: translateY(-1px);
 }
 
+/* ============================================================
+   FIX: LIST-ROW BOOK IMAGES ("My books" list cards)
+   Prevents raw images inside horizontal row cards from
+   rendering at their full natural size on desktop.
+   ============================================================ */
+.card.line img,
+.line.card img,
+.card img.thumb,
+.thumb img,
+.row img.book-cover {
+  width: 72px;
+  height: 96px;
+  max-width: 72px;
+  max-height: 96px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  flex: none;
+  box-shadow: var(--shadow-xs);
+}
+
+/* If the row card uses a flex wrapper around the image + text, keep
+   the image pinned and let text take the remaining width. */
+.card.line > *:first-child,
+.line.card > *:first-child {
+  flex: 0 0 auto;
+}
+
 .empty {
   padding: 2.5rem 1.5rem;
   text-align: center;
